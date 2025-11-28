@@ -1,0 +1,564 @@
+{
+	"info": {
+		"_postman_id": "proxify-hackathon-api",
+		"name": "Proxify Hackathon API",
+		"description": "Complete API collection for Proxify Family Agent System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Families",
+			"item": [
+				{
+					"name": "Create Family",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"parentId\": \"parent-123\",\n  \"parentName\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"preferences\": {\n    \"budget\": 2500,\n    \"colorPreferences\": [\"red\", \"blue\", \"yellow\"],\n    \"materialPreferences\": [\"sustainable\"],\n    \"qualityTolerance\": \"balanced\",\n    \"location\": \"Stockholm\",\n    \"weatherSeverity\": \"cold\",\n    \"activities\": [\"school\", \"skiing\"]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/families",
+							"host": ["{{base_url}}"],
+							"path": ["api", "families"]
+						}
+					}
+				},
+				{
+					"name": "Get Family by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/families/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "families", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "",
+									"description": "Family ID or parentId"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Family by Parent ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/families/by-parent/:parentId",
+							"host": ["{{base_url}}"],
+							"path": ["api", "families", "by-parent", ":parentId"],
+							"variable": [
+								{
+									"key": "parentId",
+									"value": "parent-123"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Family Preferences",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"budget\": 3000,\n  \"colorPreferences\": [\"green\", \"blue\"],\n  \"qualityTolerance\": \"quality\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/families/:id/preferences",
+							"host": ["{{base_url}}"],
+							"path": ["api", "families", ":id", "preferences"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Children",
+			"item": [
+				{
+					"name": "Create Child",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"parentId\": \"parent-123\",\n  \"name\": \"Emma\",\n  \"age\": 7,\n  \"currentSizes\": {\n    \"jacket\": \"122\",\n    \"pants\": \"122\",\n    \"boots\": \"32\",\n    \"gloves\": \"M\",\n    \"hat\": \"M\"\n  },\n  \"measurements\": {\n    \"height\": 120,\n    \"weight\": 25\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/children",
+							"host": ["{{base_url}}"],
+							"path": ["api", "children"]
+						}
+					}
+				},
+				{
+					"name": "Get Child",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/children/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "children", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Child Preferences",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"likedStyles\": [\"1\", \"2\", \"3\"],\n  \"dislikedStyles\": [\"4\"],\n  \"colorPreferences\": [\"red\", \"blue\", \"pink\"],\n  \"brandPreferences\": [\"brand1\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/children/:id/preferences",
+							"host": ["{{base_url}}"],
+							"path": ["api", "children", ":id", "preferences"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Child Sizes",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sizes\": {\n    \"jacket\": \"128\",\n    \"pants\": \"128\",\n    \"boots\": \"34\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/children/:id/sizes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "children", ":id", "sizes"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Subscriptions",
+			"item": [
+				{
+					"name": "Create Subscription",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"parentId\": \"parent-123\",\n  \"childId\": \"CHILD_ID_HERE\",\n  \"type\": \"winter_gear\",\n  \"targetDate\": \"2024-12-01\",\n  \"items\": [\n    { \"category\": \"jacket\", \"required\": true },\n    { \"category\": \"pants\", \"required\": true },\n    { \"category\": \"boots\", \"required\": true },\n    { \"category\": \"gloves\", \"required\": true },\n    { \"category\": \"hat\", \"required\": true },\n    { \"category\": \"baseLayer\", \"required\": true }\n  ],\n  \"rules\": {\n    \"autoOrder\": false,\n    \"requiresApproval\": true\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/subscriptions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subscriptions"]
+						}
+					}
+				},
+				{
+					"name": "Get Subscription",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/subscriptions/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subscriptions", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Trigger Subscription",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/subscriptions/:id/trigger",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subscriptions", ":id", "trigger"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						},
+						"description": "Triggers the subscription workflow: generates size predictions, AI check-in message, brand proposals, and creates an order"
+					}
+				},
+				{
+					"name": "Update Subscription",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"active\",\n  \"targetDate\": \"2024-12-15\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/subscriptions/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "subscriptions", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"familyId\": \"FAMILY_ID_HERE\",\n  \"childId\": \"CHILD_ID_HERE\",\n  \"subscriptionId\": \"SUBSCRIPTION_ID_HERE\",\n  \"items\": [],\n  \"totalPrice\": 0,\n  \"brandProposals\": []\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders"]
+						}
+					}
+				},
+				{
+					"name": "Get Order",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/:id",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Orders by Subscription",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/by-subscription/:subscriptionId",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", "by-subscription", ":subscriptionId"],
+							"variable": [
+								{
+									"key": "subscriptionId",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Child Select Bundle",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bundleId\": \"bundle-id-here\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/:id/select-bundle",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", ":id", "select-bundle"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Parent Approve Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"approved\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/:id/approve",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", ":id", "approve"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Order Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"ordered\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/:id/status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "orders", ":id", "status"],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Brands & Products",
+			"item": [
+				{
+					"name": "Seed Products",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/brands/seed",
+							"host": ["{{base_url}}"],
+							"path": ["api", "brands", "seed"]
+						},
+						"description": "Seeds the database with sample products (winter gear)"
+					}
+				},
+				{
+					"name": "Get Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/brands/products?category=jacket&brandId=brand1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "brands", "products"],
+							"query": [
+								{
+									"key": "category",
+									"value": "jacket",
+									"description": "Filter by category: jacket, pants, boots, gloves, hat, baseLayer"
+								},
+                {
+					"key": "brandId",
+					"value": "hm-kids",
+					"description": "Brand IDs: hm-kids, zara-kids, decathlon, patagonia, kappahl"
+				},
+								{
+									"key": "minPrice",
+									"value": "0"
+								},
+								{
+									"key": "maxPrice",
+									"value": "1000"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Brand Proposals",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"brandId\": \"brand1\",\n  \"brandName\": \"WinterWear Co\",\n  \"requirements\": {\n    \"child\": {\n      \"name\": \"Emma\",\n      \"age\": 7,\n      \"stylePreferences\": {\n        \"colorPreferences\": [\"red\", \"blue\"]\n      }\n    },\n    \"familyPreferences\": {\n      \"budget\": 2500,\n      \"colorPreferences\": [\"red\", \"blue\"],\n      \"materialPreferences\": [\"sustainable\"]\n    },\n    \"neededItems\": [\n      { \"category\": \"jacket\", \"minWarmth\": 3, \"minWaterproof\": 3 },\n      { \"category\": \"pants\", \"minWarmth\": 3, \"minWaterproof\": 3 }\n    ],\n    \"predictedSizes\": {\n      \"jacket\": \"128\",\n      \"pants\": \"128\"\n    },\n    \"budget\": 2500\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/brands/proposals",
+							"host": ["{{base_url}}"],
+							"path": ["api", "brands", "proposals"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "AI Agents",
+			"item": [
+				{
+					"name": "Get Clarifying Questions",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"familyData\": {\n    \"preferences\": {\n      \"budget\": 2500,\n      \"colorPreferences\": [\"red\", \"blue\"],\n      \"materialPreferences\": [\"sustainable\"]\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/agents/family/clarifying-questions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "agents", "family", "clarifying-questions"]
+						},
+						"description": "AI generates clarifying questions based on family preferences"
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
+
